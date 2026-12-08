@@ -11,18 +11,21 @@
   <link rel="stylesheet" href="styles.css">
 
   <style>
-    .hero-logo {
-      display: block;
-      width: min(760px, 88vw);
-      max-height: 220px;
-      object-fit: contain;
-      object-position: left center;
-      margin: 0 0 28px;
-      mix-blend-mode: screen;
+    .site-header .nav-wrap {
+      height: 160px;
+      justify-content: space-between;
     }
 
-    .site-header .nav-wrap {
-      justify-content: flex-end;
+    .site-header .brand {
+      display: block;
+      flex: 0 0 auto;
+    }
+
+    .site-header .brand img {
+      width: min(420px, 40vw);
+      height: 140px;
+      object-fit: contain;
+      mix-blend-mode: screen;
     }
 
     .clients-hero {
@@ -117,16 +120,43 @@
       font-size: 14px;
     }
 
+    @media (max-width: 1100px) {
+      .site-header .brand img {
+        width: min(300px, 30vw);
+      }
+
+      .site-header .nav {
+        gap: 16px;
+        font-size: 13px;
+      }
+    }
+
     @media (max-width: 800px) {
+      .site-header .nav-wrap {
+        height: 130px;
+      }
+
+      .site-header .nav {
+        top: 130px;
+      }
+
       .client-grid {
         grid-template-columns: repeat(2, minmax(0, 1fr));
       }
     }
 
     @media (max-width: 520px) {
-      .hero-logo {
-        width: 100%;
-        max-height: 160px;
+      .site-header .nav-wrap {
+        height: 100px;
+      }
+
+      .site-header .brand img {
+        width: min(230px, 58vw);
+        height: 85px;
+      }
+
+      .site-header .nav {
+        top: 100px;
       }
 
       .client-grid {
@@ -143,7 +173,12 @@
 <body>
   <header class="site-header" id="top">
     <div class="container nav-wrap">
+      <a class="brand" href="index.html#top" aria-label="Polaris Maritime Consulting">
+        <img src="logo.jpg" alt="Polaris Maritime Consulting">
+      </a>
+
       <button class="menu-toggle" aria-label="Apri menu" aria-expanded="false">☰</button>
+
       <nav class="nav" aria-label="Navigazione principale">
         <a href="index.html#azienda">Chi siamo</a>
         <a href="index.html#servizi">Servizi</a>
@@ -157,7 +192,6 @@
   <main>
     <section class="clients-hero">
       <div class="container hero-content">
-        <img class="hero-logo" src="logo.jpg" alt="Polaris Maritime Consulting">
         <p class="eyebrow">LE NOSTRE COLLABORAZIONI</p>
         <h1>Clienti.</h1>
         <p>Collaboriamo con realtà del settore marittimo, offrendo un supporto professionale costruito sulle esigenze operative di ogni organizzazione.</p>
