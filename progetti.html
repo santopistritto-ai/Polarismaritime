@@ -11,7 +11,10 @@
   <link rel="stylesheet" href="styles.css">
 
   <style>
-    .projects-hero{min-height:430px;display:flex;align-items:center;position:relative;overflow:hidden;color:#fff;background:#09223c}
+    .site-header .nav-wrap{justify-content:flex-end}
+    .page-hero-logo{display:block;width:min(760px,88vw);max-height:180px;object-fit:contain;object-position:left center;margin:0 0 20px;mix-blend-mode:screen}
+    @media(max-width:520px){.page-hero-logo{width:100%;max-height:150px}}
+    .projects-hero{min-height:600px;display:flex;align-items:center;position:relative;overflow:hidden;color:#fff;background:#09223c}
     .projects-hero:after{content:"";position:absolute;right:-5%;bottom:-42%;width:560px;height:560px;border:1px solid rgba(185,220,230,.24);border-radius:50%}
     .projects-hero .hero-content{padding-top:100px}
     .projects-hero h1{margin:0;font-family:"Playfair Display",serif;font-size:clamp(48px,7vw,78px);line-height:1}
@@ -77,9 +80,6 @@
 
   <header class="site-header" id="top">
     <div class="container nav-wrap">
-      <a class="brand" href="index.html" aria-label="Polaris Maritime Consulting">
-        <img src="logo.jpg" alt="Polaris Maritime Consulting">
-      </a>
       <button class="menu-toggle" aria-label="Apri menu" aria-expanded="false">☰</button>
       <nav class="nav" aria-label="Navigazione principale">
         <a href="index.html#azienda">Chi siamo</a>
@@ -95,6 +95,7 @@
   <main>
     <section class="projects-hero">
       <div class="container hero-content">
+        <img class="page-hero-logo" src="logo.jpg" alt="Polaris Maritime Consulting">
         <p class="eyebrow">ESPERIENZA SUL CAMPO</p>
         <h1>Progetti svolti.</h1>
         <p>Affianchiamo aziende e operatori marittimi con un metodo concreto, costruito intorno alle necessità operative e alle persone coinvolte.</p>
@@ -228,6 +229,5 @@
   </footer>
 
   <script src="script.js"></script>
-
 </body>
 </html>
