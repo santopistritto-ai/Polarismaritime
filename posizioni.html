@@ -1,0 +1,132 @@
+<!doctype html>
+<html lang="it">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Consulta le posizioni lavorative aperte di Polaris Maritime Consulting e invia la tua candidatura.">
+  <title>Posizioni lavorative | Polaris Maritime Consulting</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+  <style>
+    .vacancies-hero{min-height:510px;display:flex;align-items:center;background:#09223c;color:#fff;position:relative;overflow:hidden}
+    .vacancies-hero:after{content:"";position:absolute;right:-8%;bottom:-55%;width:610px;height:610px;border:1px solid rgba(185,220,230,.22);border-radius:50%}
+    .vacancies-hero .hero-content{padding-top:120px;padding-bottom:70px}
+    .vacancies-hero h1{font-family:"Playfair Display",serif;font-size:clamp(46px,7vw,76px);line-height:1.02;margin:0}
+    .vacancies-hero p:last-child{max-width:620px;color:#dce8ef;font-size:18px;line-height:1.75}
+    .vacancies-section{min-height:420px}
+    .vacancies-heading{display:flex;justify-content:space-between;align-items:end;gap:25px;margin-bottom:38px}
+    .vacancies-heading h2{margin:0}
+    .vacancy-count{color:#63768a;font-size:14px}
+    .vacancy-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:22px}
+    .vacancy-card{background:#fff;border:1px solid #d8e2e6;box-shadow:0 8px 25px rgba(9,34,60,.06);overflow:hidden;display:flex;flex-direction:column}
+    .vacancy-poster{width:100%;aspect-ratio:4/5;object-fit:contain;background:#eef4f6;display:block}
+    .vacancy-body{padding:24px;display:flex;flex-direction:column;gap:12px;flex:1}
+    .vacancy-status{display:inline-flex;align-self:flex-start;padding:6px 10px;border-radius:20px;background:#e6f4ec;color:#17633b;font-size:11px;font-weight:700;letter-spacing:.08em}
+    .vacancy-status.closed{background:#edf0f2;color:#596875}
+    .vacancy-card h3{font-family:"Playfair Display",serif;font-size:27px;line-height:1.15;margin:0;color:#10253f}
+    .vacancy-meta{font-size:13px;color:#3c7286;font-weight:700}
+    .vacancy-description{color:#526579;font-size:14px;line-height:1.7;white-space:pre-line}
+    .vacancy-apply{margin-top:auto;display:inline-block;text-align:center;padding:13px 18px;background:#09223c;color:#fff;font-weight:700;border-radius:3px}
+    .vacancy-apply:hover{background:#17466b}
+    .vacancy-empty{padding:40px;background:#eef4f6;color:#526579;text-align:center;line-height:1.7}
+    .vacancy-empty h3{font-family:"Playfair Display",serif;color:#10253f;font-size:28px;margin:0 0 10px}
+    .closed-heading{margin-top:85px}
+    @media(max-width:900px){.vacancy-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+    @media(max-width:600px){.vacancy-grid{grid-template-columns:1fr}.vacancies-heading{align-items:flex-start;flex-direction:column}.vacancy-poster{max-height:620px}.vacancies-hero{min-height:460px}}
+  </style>
+</head>
+<body>
+  <header class="site-header" id="top">
+    <div class="container nav-wrap">
+      <a class="brand" href="index.html#top" aria-label="Polaris Maritime Consulting"><img src="logo.jpg" alt="Polaris Maritime Consulting"></a>
+      <button class="menu-toggle" aria-label="Apri menu" aria-expanded="false">☰</button>
+      <nav class="nav" aria-label="Navigazione principale">
+        <a href="index.html#azienda">Chi siamo</a>
+        <a href="index.html#servizi">Servizi</a>
+        <a href="index.html#approccio">Approccio</a>
+        <a href="posizioni.html" aria-current="page">Posizioni aperte</a>
+        <a href="progetti.html">Progetti svolti</a>
+        <a href="clienti.html">Clienti</a>
+        <a href="index.html#contatti" class="nav-cta">Contatti</a>
+      </nav>
+    </div>
+  </header>
+  <main>
+    <section class="vacancies-hero">
+      <div class="container hero-content">
+        <p class="eyebrow">LAVORA CON POLARIS</p>
+        <h1>Posizioni lavorative.</h1>
+        <p>Consulta le opportunità attualmente disponibili e invia la tua candidatura attraverso il modulo dedicato.</p>
+      </div>
+    </section>
+    <section class="section vacancies-section">
+      <div class="container">
+        <div class="vacancies-heading">
+          <div><p class="eyebrow dark">OPPORTUNITÀ PROFESSIONALI</p><h2>Posizioni aperte.</h2></div>
+          <span class="vacancy-count" id="openCount" aria-live="polite"></span>
+        </div>
+        <div class="vacancy-grid" id="openVacancies" aria-live="polite">
+          <div class="vacancy-empty">Caricamento delle posizioni disponibili…</div>
+        </div>
+        <div id="closedSection" hidden>
+          <div class="vacancies-heading closed-heading">
+            <div><p class="eyebrow dark">ARCHIVIO</p><h2>Posizioni chiuse.</h2></div>
+          </div>
+          <div class="vacancy-grid" id="closedVacancies"></div>
+        </div>
+      </div>
+    </section>
+  </main>
+  <footer class="footer"><div class="container footer-inner"><span>© <span id="year"></span> Polaris Maritime Consulting</span><span>Augusta · Sicily · Italy</span></div></footer>
+  <script src="script.js"></script>
+  <script>
+    (function () {
+      const openContainer = document.getElementById('openVacancies');
+      const closedContainer = document.getElementById('closedVacancies');
+      const closedSection = document.getElementById('closedSection');
+      const count = document.getElementById('openCount');
+
+      function escapeHtml(value) {
+        return String(value || '').replace(/[&<>"']/g, function (char) {
+          return ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'})[char];
+        });
+      }
+
+      function card(item, isClosed) {
+        const title = escapeHtml(item.titolo || item.ruolo || 'Posizione lavorativa');
+        const image = typeof item.locandina === 'string' ? item.locandina : '';
+        const safeImage = /^\/(?!\/)[a-zA-Z0-9_./-]+$/.test(image) ? image : '';
+        const meta = [item.ruolo, item.imbarco].filter(Boolean).map(escapeHtml).join(' · ');
+        const description = escapeHtml(item.descrizione || '');
+        const status = isClosed ? '<span class="vacancy-status closed">POSIZIONE CHIUSA</span>' : '<span class="vacancy-status">POSIZIONE APERTA</span>';
+        const poster = safeImage ? '<img class="vacancy-poster" src="' + safeImage + '" alt="Locandina: ' + title + '" loading="lazy">' : '';
+        const apply = isClosed ? '' : '<a class="vacancy-apply" href="index.html#contatti">Invia la tua candidatura</a>';
+        return '<article class="vacancy-card">' + poster + '<div class="vacancy-body">' + status + '<h3>' + title + '</h3>' + (meta ? '<div class="vacancy-meta">' + meta + '</div>' : '') + (description ? '<div class="vacancy-description">' + description + '</div>' : '') + apply + '</div></article>';
+      }
+
+      fetch('data/posizioni.json?v=' + Date.now(), { cache: 'no-store' })
+        .then(function (response) {
+          if (!response.ok) throw new Error('Impossibile leggere le posizioni');
+          return response.json();
+        })
+        .then(function (items) {
+          if (!Array.isArray(items)) throw new Error('Formato archivio non valido');
+          const open = items.filter(item => String(item.stato || 'APERTA').toUpperCase() !== 'CHIUSA');
+          const closed = items.filter(item => String(item.stato || '').toUpperCase() === 'CHIUSA');
+          count.textContent = open.length + (open.length === 1 ? ' opportunità disponibile' : ' opportunità disponibili');
+          openContainer.innerHTML = open.length ? open.map(item => card(item, false)).join('') : '<div class="vacancy-empty"><h3>Nessuna posizione aperta al momento</h3>Le nuove opportunità saranno pubblicate in questa sezione. Torna a trovarci.</div>';
+          if (closed.length) {
+            closedContainer.innerHTML = closed.map(item => card(item, true)).join('');
+            closedSection.hidden = false;
+          }
+        })
+        .catch(function () {
+          openContainer.innerHTML = '<div class="vacancy-empty">Al momento non è possibile caricare le posizioni. Riprova più tardi.</div>';
+          count.textContent = '';
+        });
+    })();
+  </script>
+</body>
+</html>
