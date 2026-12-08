@@ -1,0 +1,53 @@
+media:
+  - name: vacancy-posters
+    label: Locandine posizioni
+    input: assets/posizioni
+    output: /assets/posizioni
+    categories: [image]
+    extensions: [jpg, jpeg, png, webp]
+    rename: safe
+    maxsize: 10MB
+
+content:
+  - name: posizioni
+    label: Posizioni lavorative
+    type: file
+    path: data/posizioni.json
+    format: json
+    list: true
+    fields:
+      - name: titolo
+        label: Titolo dell'annuncio
+        type: string
+        required: true
+      - name: ruolo
+        label: Ruolo ricercato
+        type: string
+      - name: imbarco
+        label: Nave / settore / luogo d'imbarco
+        type: string
+      - name: descrizione
+        label: Dettagli dell'offerta
+        type: text
+      - name: locandina
+        label: Locandina
+        type: image
+        required: true
+        options:
+          media: vacancy-posters
+          extensions: [jpg, jpeg, png, webp]
+          maxsize: 10MB
+      - name: stato
+        label: Stato della posizione
+        type: select
+        required: true
+        default: APERTA
+        options:
+          values: [APERTA, CHIUSA]
+      - name: data
+        label: Data di pubblicazione
+        type: date
+
+settings:
+  content:
+    merge: true
