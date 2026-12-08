@@ -1,24 +1,294 @@
+
 <!doctype html>
 <html lang="it">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="Progetti svolti da Polaris Maritime Consulting.">
+  <meta name="description" content="Progetti svolti da Polaris Maritime Consulting. Trasferimenti navali, gestione logistica e consulenza marittima.">
   <title>Progetti svolti | Polaris Maritime Consulting</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@600;700&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="styles.css">
+
   <style>
-    .projects-hero{min-height:430px;display:flex;align-items:center;position:relative;overflow:hidden;color:#fff;background:#09223c}.projects-hero:after{content:"";position:absolute;right:-5%;bottom:-42%;width:560px;height:560px;border:1px solid rgba(185,220,230,.24);border-radius:50%}.projects-hero .hero-content{padding-top:100px}.projects-hero h1{margin:0;font-family:"Playfair Display",serif;font-size:clamp(48px,7vw,78px);line-height:1}.projects-hero p:last-child{max-width:620px;margin:24px 0 0;color:#dce8ef;font-size:18px;line-height:1.75}.projects-intro{max-width:720px;margin-bottom:52px}.projects-intro p:last-child{color:#526579;font-size:17px;line-height:1.75}.featured-project{display:grid;grid-template-columns:1.15fr .85fr;margin-bottom:72px;background:#09223c;color:#fff}.featured-project img{width:100%;height:100%;min-height:340px;object-fit:cover;display:block}.featured-copy{padding:52px 46px;display:flex;flex-direction:column;justify-content:center}.featured-copy h2{margin:0 0 20px;font-family:"Playfair Display",serif;font-size:42px;line-height:1.08}.featured-copy p{margin:0;color:#d3e0e6;line-height:1.78}.featured-copy .eyebrow{margin-bottom:18px}.project-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px}.project-card{min-height:260px;padding:30px;border:1px solid #d8e2e6;background:#fff;display:flex;flex-direction:column}.project-card .number{margin-bottom:48px;color:#3c7286}.project-card h2{margin:0 0 14px;font-family:"Playfair Display",serif;font-size:28px;line-height:1.12;color:#10253f}.project-card p{margin:0;color:#63768a;line-height:1.7}.projects-note{margin-top:60px;padding:40px;display:grid;grid-template-columns:1fr auto;gap:35px;align-items:center;background:#eef4f6}.projects-note h2{margin:0 0 12px;font-family:"Playfair Display",serif;font-size:34px;color:#10253f}.projects-note p{margin:0;max-width:650px;color:#526579;line-height:1.7}.projects-note .button{white-space:nowrap;color:#fff;background:#09223c}@media(max-width:800px){.featured-project,.project-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.featured-project{grid-template-columns:1fr}.featured-project img{min-height:270px}.projects-note{grid-template-columns:1fr}}@media(max-width:520px){.project-grid{grid-template-columns:1fr}.project-card{min-height:220px}.featured-copy{padding:38px 28px}.featured-copy h2{font-size:34px}}
+    .projects-hero{min-height:430px;display:flex;align-items:center;position:relative;overflow:hidden;color:#fff;background:#09223c}
+    .projects-hero:after{content:"";position:absolute;right:-5%;bottom:-42%;width:560px;height:560px;border:1px solid rgba(185,220,230,.24);border-radius:50%}
+    .projects-hero .hero-content{padding-top:100px}
+    .projects-hero h1{margin:0;font-family:"Playfair Display",serif;font-size:clamp(48px,7vw,78px);line-height:1}
+    .projects-hero p:last-child{max-width:620px;margin:24px 0 0;color:#dce8ef;font-size:18px;line-height:1.75}
+    .projects-intro{max-width:720px;margin-bottom:52px}
+    .projects-intro p:last-child{color:#526579;font-size:17px;line-height:1.75}
+    .featured-project{display:grid;grid-template-columns:1.15fr .85fr;margin-bottom:72px;background:#09223c;color:#fff}
+    .featured-project img{width:100%;height:100%;min-height:340px;object-fit:cover;display:block}
+    .featured-copy{padding:52px 46px;display:flex;flex-direction:column;justify-content:center}
+    .featured-copy h2{margin:0 0 20px;font-family:"Playfair Display",serif;font-size:42px;line-height:1.08}
+    .featured-copy p{margin:0;color:#d3e0e6;line-height:1.78}
+    .featured-copy .eyebrow{margin-bottom:18px}
+
+    .project-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px}
+    .project-card{min-height:260px;padding:30px;border:1px solid #d8e2e6;background:#fff;display:flex;flex-direction:column}
+    .project-card .number{margin-bottom:48px;color:#3c7286}
+    .project-card h2{margin:0 0 14px;font-family:"Playfair Display",serif;font-size:28px;line-height:1.12;color:#10253f}
+    .project-card p{margin:0;color:#63768a;line-height:1.7}
+
+    /* NUOVI PROGETTI - TRASFERIMENTI OCEAN */
+    .transfer-section{margin:75px 0}
+    .transfer-heading{max-width:760px;margin-bottom:35px}
+    .transfer-heading .eyebrow{color:#3c7286}
+    .transfer-heading h2{font-family:"Playfair Display",serif;font-size:38px;line-height:1.15;color:#10253f;margin:0 0 16px}
+    .transfer-heading p{color:#526579;font-size:16px;line-height:1.8}
+    .transfer-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:25px}
+    .transfer-card{border:1px solid #d8e2e6;background:#fff;overflow:hidden;box-shadow:0 8px 25px rgba(9,34,60,.06)}
+    .transfer-card img{width:100%;height:260px;object-fit:cover;display:block}
+    .transfer-content{padding:30px}
+    .transfer-label{display:inline-block;margin-bottom:13px;color:#3c7286;font-size:12px;font-weight:700;letter-spacing:1.3px;text-transform:uppercase}
+    .transfer-content h3{margin:0 0 10px;color:#10253f;font-family:"Playfair Display",serif;font-size:30px;line-height:1.15}
+    .transfer-route{margin:0 0 22px!important;color:#3c7286!important;font-weight:700;font-size:15px}
+    .transfer-content p{margin:0 0 15px;color:#526579;font-size:15px;line-height:1.8}
+    .transfer-content p:last-child{margin-bottom:0}
+    .transfer-divider{width:55px;height:3px;background:#3c7286;margin:20px 0}
+
+    .projects-note{margin-top:60px;padding:40px;display:grid;grid-template-columns:1fr auto;gap:35px;align-items:center;background:#eef4f6}
+    .projects-note h2{margin:0 0 12px;font-family:"Playfair Display",serif;font-size:34px;color:#10253f}
+    .projects-note p{margin:0;max-width:650px;color:#526579;line-height:1.7}
+    .projects-note .button{white-space:nowrap;color:#fff;background:#09223c}
+
+    @media(max-width:800px){
+      .featured-project{grid-template-columns:1fr}
+      .featured-project img{min-height:270px}
+      .project-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+      .transfer-grid{grid-template-columns:1fr}
+      .projects-note{grid-template-columns:1fr}
+    }
+    @media(max-width:520px){
+      .project-grid{grid-template-columns:1fr}
+      .project-card{min-height:220px}
+      .featured-copy{padding:38px 28px}
+      .featured-copy h2{font-size:34px}
+      .transfer-content{padding:24px}
+      .transfer-content h3{font-size:27px}
+      .transfer-card img{height:210px}
+      .transfer-heading h2{font-size:32px}
+    }
   </style>
 </head>
+
 <body>
-  <header class="site-header" id="top"><div class="container nav-wrap"><a class="brand" href="index.html" aria-label="Polaris Maritime Consulting"><img src="logo.jpg" alt="Polaris Maritime Consulting"></a><button class="menu-toggle" aria-label="Apri menu" aria-expanded="false">☰</button><nav class="nav" aria-label="Navigazione principale"><a href="index.html#azienda">Chi siamo</a><a href="index.html#servizi">Servizi</a><a href="index.html#approccio">Approccio</a><a href="progetti.html" aria-current="page">Progetti svolti</a><a href="clienti.html">Clienti</a><a href="index.html#contatti" class="nav-cta">Contatti</a></nav></div></header>
+
+  <header class="site-header" id="top">
+    <div class="container nav-wrap">
+      <a class="brand" href="index.html" aria-label="Polaris Maritime Consulting">
+        <img src="logo.jpg" alt="Polaris Maritime Consulting">
+      </a>
+      <button class="menu-toggle" aria-label="Apri menu" aria-expanded="false">☰</button>
+      <nav class="nav" aria-label="Navigazione principale">
+        <a href="index.html#azienda">Chi siamo</a>
+        <a href="index.html#servizi">Servizi</a>
+        <a href="index.html#approccio">Approccio</a>
+        <a href="progetti.html" aria-current="page">Progetti svolti</a>
+        <a href="clienti.html">Clienti</a>
+        <a href="index.html#contatti" class="nav-cta">Contatti</a>
+      </nav>
+    </div>
+  </header>
+
   <main>
-    <section class="projects-hero"><div class="container hero-content"><p class="eyebrow">ESPERIENZA SUL CAMPO</p><h1>Progetti svolti.</h1><p>Affianchiamo aziende e operatori marittimi con un metodo concreto, costruito intorno alle necessità operative e alle persone coinvolte.</p></div></section>
-    <section class="section"><div class="container"><div class="projects-intro"><p class="eyebrow dark">AMBITI DI INTERVENTO</p><h2>Esperienza che diventa operatività.</h2><p>Ogni incarico richiede ascolto, organizzazione e attenzione ai dettagli. Questi sono gli ambiti nei quali Polaris Maritime Consulting mette a disposizione le proprie competenze.</p></div><article class="featured-project"><img src="assets/progetti/loren-prima.png" alt="Crew boat Loren Prima"><div class="featured-copy"><p class="eyebrow">PROGETTO IN EVIDENZA</p><h2>Loren Prima</h2><p>Polaris Maritime Consulting ha fornito l'equipaggio per il trasferimento della crew boat <strong>Loren Prima</strong> da Crotone a Port Harcourt, in Nigeria. Un incarico realizzato grazie alla fiducia di <strong>First Priority Resources International Ltd</strong>.</p></div></article><div class="project-grid"><article class="project-card"><span class="number">01</span><h2>Ricerca e selezione equipaggi</h2><p>Individuazione di personale navigante in linea con le esigenze dell'armatore e dell'unità operativa.</p></article><article class="project-card"><span class="number">02</span><h2>Supporto alla mobilitazione</h2><p>Affiancamento nella pianificazione del personale e nel coordinamento delle fasi operative di avvio.</p></article><article class="project-card"><span class="number">03</span><h2>Assistenza operativa</h2><p>Un punto di riferimento per le attività che richiedono continuità, precisione e comunicazione chiara.</p></article><article class="project-card"><span class="number">04</span><h2>Gestione delle esigenze di bordo</h2><p>Supporto organizzativo rivolto alle necessità dell'equipaggio e alle richieste del committente.</p></article><article class="project-card"><span class="number">05</span><h2>Consulenza marittima</h2><p>Analisi e supporto professionale per individuare soluzioni pratiche nel contesto marittimo.</p></article><article class="project-card"><span class="number">06</span><h2>Soluzioni su misura</h2><p>Interventi costruiti sulle caratteristiche del progetto, con un approccio flessibile e diretto.</p></article></div><div class="projects-note"><div><h2>Hai un progetto da sviluppare?</h2><p>Raccontaci le tue esigenze: valuteremo insieme il supporto più adatto alla tua attività.</p></div><a class="button" href="index.html#contatti">Contattaci</a></div></div></section>
+
+    <section class="projects-hero">
+      <div class="container hero-content">
+        <p class="eyebrow">ESPERIENZA SUL CAMPO</p>
+        <h1>Progetti svolti.</h1>
+        <p>Affianchiamo aziende e operatori marittimi con un metodo concreto, costruito intorno alle necessità operative e alle persone coinvolte.</p>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="container">
+
+        <div class="projects-intro">
+          <p class="eyebrow dark">AMBITI DI INTERVENTO</p>
+          <h2>Esperienza che diventa operatività.</h2>
+          <p>Ogni incarico richiede ascolto, organizzazione e attenzione ai dettagli. Questi sono gli ambiti nei quali Polaris Maritime Consulting mette a disposizione le proprie competenze.</p>
+        </div>
+
+        <!-- PROGETTO GIA' ESISTENTE -->
+        <article class="featured-project">
+          <img src="assets/progetti/loren-prima.png" alt="Crew boat Loren Prima">
+          <div class="featured-copy">
+            <p class="eyebrow">PROGETTO IN EVIDENZA</p>
+            <h2>Loren Prima</h2>
+            <p>Polaris Maritime Consulting ha fornito l'equipaggio per il trasferimento della crew boat <strong>Loren Prima</strong> da Crotone a Port Harcourt, in Nigeria. Un incarico realizzato grazie alla fiducia di <strong>First Priority Resources International Ltd</strong>.</p>
+          </div>
+        </article>
+
+        <!-- NUOVA SEZIONE TRASFERIMENTI NAVALI -->
+        <section class="transfer-section">
+
+          <div class="transfer-heading">
+            <p class="eyebrow">GESTIONE LOGISTICA E TRASFERIMENTI NAVALI</p>
+            <h2>Coordinamento operativo, dalla pianificazione all'arrivo.</h2>
+            <p>
+              Ocean S.r.l. Unipersonale ha selezionato Polaris Maritime Consulting
+              per la gestione logistica completa di due trasferimenti navali.
+              Un'attività articolata, seguita fin dal Day 0 attraverso il
+              coordinamento delle risorse, la pianificazione operativa e
+              il monitoraggio delle condizioni di navigazione.
+            </p>
+          </div>
+
+          <div class="transfer-grid">
+
+            <!-- PORTOVENERE I -->
+            <article class="transfer-card">
+              <img
+                src="https://images.unsplash.com/photo-1500375592092-40eb2168fd21?auto=format&fit=crop&w=1400&q=85"
+                alt="Immagine illustrativa di navigazione marittima"
+                loading="lazy"
+              >
+              <div class="transfer-content">
+                <span class="transfer-label">Ocean S.r.l. Unipersonale</span>
+                <h3>Motonave Portovenere I</h3>
+                <p class="transfer-route">LA SPEZIA – TRIESTE</p>
+                <div class="transfer-divider"></div>
+
+                <p>
+                  Polaris Maritime Consulting è stata selezionata da
+                  <strong>Ocean S.r.l. Unipersonale</strong> per la gestione
+                  logistica completa del trasferimento della motonave
+                  <strong>Portovenere I</strong> da La Spezia a Trieste.
+                </p>
+
+                <p>
+                  L'attività è stata seguita fin dal <strong>Day 0</strong>,
+                  attraverso il coordinamento dell'equipaggio, la pianificazione
+                  delle operazioni di bunkeraggio, l'organizzazione delle soste
+                  e la gestione delle interlocuzioni con le autorità marittime
+                  e portuali interessate.
+                </p>
+
+                <p>
+                  Particolare attenzione è stata dedicata al monitoraggio
+                  delle condizioni meteomarine, alla valutazione delle
+                  finestre operative e al coordinamento delle necessità
+                  logistiche durante le diverse fasi della navigazione.
+                </p>
+
+                <p>
+                  Un servizio integrato di assistenza e coordinamento,
+                  con Polaris quale riferimento organizzativo per l'intero
+                  trasferimento fino all'arrivo a Trieste.
+                </p>
+              </div>
+            </article>
+
+            <!-- EURO 6 -->
+            <article class="transfer-card">
+              <img
+                src="https://images.unsplash.com/photo-1500534623283-312aade485b7?auto=format&fit=crop&w=1400&q=85"
+                alt="Immagine illustrativa di mare e navigazione"
+                loading="lazy"
+              >
+              <div class="transfer-content">
+                <span class="transfer-label">Ocean S.r.l. Unipersonale</span>
+                <h3>Motonave Euro 6</h3>
+                <p class="transfer-route">PROCIDA – TRIESTE</p>
+                <div class="transfer-divider"></div>
+
+                <p>
+                  Per il trasferimento della motonave <strong>Euro 6</strong>
+                  da Procida a Trieste, Polaris Maritime Consulting ha ricevuto
+                  da <strong>Ocean S.r.l. Unipersonale</strong> l'incarico
+                  di curare la gestione logistica complessiva dell'operazione.
+                </p>
+
+                <p>
+                  A partire dal <strong>Day 0</strong>, Polaris ha coordinato
+                  l'organizzazione dell'equipaggio, la pianificazione del
+                  bunkeraggio, la programmazione delle soste e i rapporti
+                  con le autorità marittime e portuali coinvolte.
+                </p>
+
+                <p>
+                  Il coordinamento ha compreso il monitoraggio delle
+                  condizioni meteomarine, l'analisi delle condizioni
+                  di navigazione e la gestione delle esigenze operative
+                  e logistiche lungo il trasferimento.
+                </p>
+
+                <p>
+                  Un'attività di assistenza continuativa e pianificazione
+                  integrata, finalizzata a supportare il regolare svolgimento
+                  del trasferimento fino alla destinazione finale di Trieste.
+                </p>
+              </div>
+            </article>
+
+          </div>
+        </section>
+
+        <!-- PROGETTI GIA' ESISTENTI -->
+        <div class="project-grid">
+
+          <article class="project-card">
+            <span class="number">01</span>
+            <h2>Ricerca e selezione equipaggi</h2>
+            <p>Individuazione di personale navigante in linea con le esigenze dell'armatore e dell'unità operativa.</p>
+          </article>
+
+          <article class="project-card">
+            <span class="number">02</span>
+            <h2>Supporto alla mobilitazione</h2>
+            <p>Affiancamento nella pianificazione del personale e nel coordinamento delle fasi operative di avvio.</p>
+          </article>
+
+          <article class="project-card">
+            <span class="number">03</span>
+            <h2>Assistenza operativa</h2>
+            <p>Un punto di riferimento per le attività che richiedono continuità, precisione e comunicazione chiara.</p>
+          </article>
+
+          <article class="project-card">
+            <span class="number">04</span>
+            <h2>Gestione delle esigenze di bordo</h2>
+            <p>Supporto organizzativo rivolto alle necessità dell'equipaggio e alle richieste del committente.</p>
+          </article>
+
+          <article class="project-card">
+            <span class="number">05</span>
+            <h2>Consulenza marittima</h2>
+            <p>Analisi e supporto professionale per individuare soluzioni pratiche nel contesto marittimo.</p>
+          </article>
+
+          <article class="project-card">
+            <span class="number">06</span>
+            <h2>Soluzioni su misura</h2>
+            <p>Interventi costruiti sulle caratteristiche del progetto, con un approccio flessibile e diretto.</p>
+          </article>
+
+        </div>
+
+        <div class="projects-note">
+          <div>
+            <h2>Hai un progetto da sviluppare?</h2>
+            <p>Raccontaci le tue esigenze: valuteremo insieme il supporto più adatto alla tua attività.</p>
+          </div>
+          <a class="button" href="index.html#contatti">Contattaci</a>
+        </div>
+
+      </div>
+    </section>
+
   </main>
-  <footer class="footer"><div class="container footer-inner"><span>© <span id="year"></span> Polaris Maritime Consulting</span><span>Augusta · Sicily · Italy</span></div></footer><script src="script.js"></script>
+
+  <footer class="footer">
+    <div class="container footer-inner">
+      <span>© <span id="year"></span> Polaris Maritime Consulting</span>
+      <span>Augusta · Sicily · Italy</span>
+    </div>
+  </footer>
+
+  <script src="script.js"></script>
+
 </body>
 </html>
