@@ -11,73 +11,335 @@
   <link rel="stylesheet" href="styles.css">
 
   <style>
-    .site-header .nav-wrap{justify-content:flex-end}
-    .page-hero-logo{display:block;width:min(760px,88vw);max-height:180px;object-fit:contain;object-position:left center;margin:0 0 20px;mix-blend-mode:screen}
-    @media(max-width:520px){.page-hero-logo{width:100%;max-height:150px}}
-    .projects-hero{min-height:600px;display:flex;align-items:center;position:relative;overflow:hidden;color:#fff;background:#09223c}
-    .projects-hero:after{content:"";position:absolute;right:-5%;bottom:-42%;width:560px;height:560px;border:1px solid rgba(185,220,230,.24);border-radius:50%}
-    .projects-hero .hero-content{padding-top:100px}
-    .projects-hero h1{margin:0;font-family:"Playfair Display",serif;font-size:clamp(48px,7vw,78px);line-height:1}
-    .projects-hero p:last-child{max-width:620px;margin:24px 0 0;color:#dce8ef;font-size:18px;line-height:1.75}
-    .projects-intro{max-width:720px;margin-bottom:52px}
-    .projects-intro p:last-child{color:#526579;font-size:17px;line-height:1.75}
-    .featured-project{display:grid;grid-template-columns:1.15fr .85fr;margin-bottom:72px;background:#09223c;color:#fff}
-    .featured-project img{width:100%;height:100%;min-height:340px;object-fit:cover;display:block}
-    .featured-copy{padding:52px 46px;display:flex;flex-direction:column;justify-content:center}
-    .featured-copy h2{margin:0 0 20px;font-family:"Playfair Display",serif;font-size:42px;line-height:1.08}
-    .featured-copy p{margin:0;color:#d3e0e6;line-height:1.78}
-    .featured-copy .eyebrow{margin-bottom:18px}
-
-    .project-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px}
-    .project-card{min-height:260px;padding:30px;border:1px solid #d8e2e6;background:#fff;display:flex;flex-direction:column}
-    .project-card .number{margin-bottom:48px;color:#3c7286}
-    .project-card h2{margin:0 0 14px;font-family:"Playfair Display",serif;font-size:28px;line-height:1.12;color:#10253f}
-    .project-card p{margin:0;color:#63768a;line-height:1.7}
-
-    /* Stili dei nuovi progetti */
-    .transfer-section{margin:75px 0}
-    .transfer-heading{max-width:760px;margin-bottom:35px}
-    .transfer-heading .eyebrow{color:#3c7286}
-    .transfer-heading h2{font-family:"Playfair Display",serif;font-size:38px;line-height:1.15;color:#10253f;margin:0 0 16px}
-    .transfer-heading p{color:#526579;font-size:16px;line-height:1.8}
-    .transfer-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:25px}
-    .transfer-card{border:1px solid #d8e2e6;background:#fff;overflow:hidden;box-shadow:0 8px 25px rgba(9,34,60,.06)}
-    .transfer-card img{width:100%;height:260px;object-fit:cover;display:block}
-    .transfer-content{padding:30px}
-    .transfer-label{display:inline-block;margin-bottom:13px;color:#3c7286;font-size:12px;font-weight:700;letter-spacing:1.3px;text-transform:uppercase}
-    .transfer-content h3{margin:0 0 10px;color:#10253f;font-family:"Playfair Display",serif;font-size:30px;line-height:1.15}
-    .transfer-route{margin:0 0 22px!important;color:#3c7286!important;font-weight:700;font-size:15px}
-    .transfer-content p{margin:0 0 15px;color:#526579;font-size:15px;line-height:1.8}
-    .transfer-content p:last-child{margin-bottom:0}
-    .transfer-divider{width:55px;height:3px;background:#3c7286;margin:20px 0}
-
-    .projects-note{margin-top:60px;padding:40px;display:grid;grid-template-columns:1fr auto;gap:35px;align-items:center;background:#eef4f6}
-    .projects-note h2{margin:0 0 12px;font-family:"Playfair Display",serif;font-size:34px;color:#10253f}
-    .projects-note p{margin:0;max-width:650px;color:#526579;line-height:1.7}
-    .projects-note .button{white-space:nowrap;color:#fff;background:#09223c}
-
-    @media(max-width:800px){
-      .featured-project{grid-template-columns:1fr}
-      .featured-project img{min-height:270px}
-      .project-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
-      .transfer-grid{grid-template-columns:1fr}
-      .projects-note{grid-template-columns:1fr}
+    .hero-logo {
+      display: block;
+      width: min(760px, 88vw);
+      max-height: 220px;
+      object-fit: contain;
+      object-position: left center;
+      margin: 0 0 28px;
+      mix-blend-mode: screen;
     }
-    @media(max-width:520px){
-      .project-grid{grid-template-columns:1fr}
-      .project-card{min-height:220px}
-      .featured-copy{padding:38px 28px}
-      .featured-copy h2{font-size:34px}
-      .transfer-content{padding:24px}
-      .transfer-content h3{font-size:27px}
-      .transfer-card img{height:210px}
-      .transfer-heading h2{font-size:32px}
+
+    @media (max-width: 520px) {
+      .hero-logo {
+        width: 100%;
+        max-height: 160px;
+      }
+    }
+
+    .site-header .nav-wrap {
+      justify-content: flex-end;
+    }
+
+    .projects-hero {
+      min-height: 600px;
+      display: flex;
+      align-items: center;
+      position: relative;
+      overflow: hidden;
+      color: #fff;
+      background: #09223c;
+    }
+
+    .projects-hero:after {
+      content: "";
+      position: absolute;
+      right: -5%;
+      bottom: -42%;
+      width: 560px;
+      height: 560px;
+      border: 1px solid rgba(185, 220, 230, .24);
+      border-radius: 50%;
+    }
+
+    .projects-hero .hero-content {
+      padding-top: 70px;
+    }
+
+    .projects-hero h1 {
+      margin: 0;
+      font-family: "Playfair Display", serif;
+      font-size: clamp(48px, 7vw, 78px);
+      line-height: 1;
+    }
+
+    .projects-hero p:last-child {
+      max-width: 620px;
+      margin: 24px 0 0;
+      color: #dce8ef;
+      font-size: 18px;
+      line-height: 1.75;
+    }
+
+    .projects-intro {
+      max-width: 720px;
+      margin-bottom: 52px;
+    }
+
+    .projects-intro p:last-child {
+      color: #526579;
+      font-size: 17px;
+      line-height: 1.75;
+    }
+
+    .featured-project {
+      display: grid;
+      grid-template-columns: 1.15fr .85fr;
+      margin-bottom: 72px;
+      background: #09223c;
+      color: #fff;
+    }
+
+    .featured-project img {
+      width: 100%;
+      height: 100%;
+      min-height: 340px;
+      object-fit: cover;
+      display: block;
+    }
+
+    .featured-copy {
+      padding: 52px 46px;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+    }
+
+    .featured-copy h2 {
+      margin: 0 0 20px;
+      font-family: "Playfair Display", serif;
+      font-size: 42px;
+      line-height: 1.08;
+    }
+
+    .featured-copy p {
+      margin: 0;
+      color: #d3e0e6;
+      line-height: 1.78;
+    }
+
+    .featured-copy .eyebrow {
+      margin-bottom: 18px;
+    }
+
+    .project-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 18px;
+    }
+
+    .project-card {
+      min-height: 260px;
+      padding: 30px;
+      border: 1px solid #d8e2e6;
+      background: #fff;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .project-card .number {
+      margin-bottom: 48px;
+      color: #3c7286;
+    }
+
+    .project-card h2 {
+      margin: 0 0 14px;
+      font-family: "Playfair Display", serif;
+      font-size: 28px;
+      line-height: 1.12;
+      color: #10253f;
+    }
+
+    .project-card p {
+      margin: 0;
+      color: #63768a;
+      line-height: 1.7;
+    }
+
+    .transfer-section {
+      margin: 75px 0;
+    }
+
+    .transfer-heading {
+      max-width: 760px;
+      margin-bottom: 35px;
+    }
+
+    .transfer-heading .eyebrow {
+      color: #3c7286;
+    }
+
+    .transfer-heading h2 {
+      font-family: "Playfair Display", serif;
+      font-size: 38px;
+      line-height: 1.15;
+      color: #10253f;
+      margin: 0 0 16px;
+    }
+
+    .transfer-heading p {
+      color: #526579;
+      font-size: 16px;
+      line-height: 1.8;
+    }
+
+    .transfer-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 25px;
+    }
+
+    .transfer-card {
+      border: 1px solid #d8e2e6;
+      background: #fff;
+      overflow: hidden;
+      box-shadow: 0 8px 25px rgba(9, 34, 60, .06);
+    }
+
+    .transfer-card img {
+      width: 100%;
+      height: 260px;
+      object-fit: cover;
+      display: block;
+    }
+
+    .transfer-content {
+      padding: 30px;
+    }
+
+    .transfer-label {
+      display: inline-block;
+      margin-bottom: 13px;
+      color: #3c7286;
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: 1.3px;
+      text-transform: uppercase;
+    }
+
+    .transfer-content h3 {
+      margin: 0 0 10px;
+      color: #10253f;
+      font-family: "Playfair Display", serif;
+      font-size: 30px;
+      line-height: 1.15;
+    }
+
+    .transfer-route {
+      margin: 0 0 22px !important;
+      color: #3c7286 !important;
+      font-weight: 700;
+      font-size: 15px;
+    }
+
+    .transfer-content p {
+      margin: 0 0 15px;
+      color: #526579;
+      font-size: 15px;
+      line-height: 1.8;
+    }
+
+    .transfer-content p:last-child {
+      margin-bottom: 0;
+    }
+
+    .transfer-divider {
+      width: 55px;
+      height: 3px;
+      background: #3c7286;
+      margin: 20px 0;
+    }
+
+    .projects-note {
+      margin-top: 60px;
+      padding: 40px;
+      display: grid;
+      grid-template-columns: 1fr auto;
+      gap: 35px;
+      align-items: center;
+      background: #eef4f6;
+    }
+
+    .projects-note h2 {
+      margin: 0 0 12px;
+      font-family: "Playfair Display", serif;
+      font-size: 34px;
+      color: #10253f;
+    }
+
+    .projects-note p {
+      margin: 0;
+      max-width: 650px;
+      color: #526579;
+      line-height: 1.7;
+    }
+
+    .projects-note .button {
+      white-space: nowrap;
+      color: #fff;
+      background: #09223c;
+    }
+
+    @media (max-width: 800px) {
+      .featured-project {
+        grid-template-columns: 1fr;
+      }
+
+      .featured-project img {
+        min-height: 270px;
+      }
+
+      .project-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+
+      .transfer-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .projects-note {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    @media (max-width: 520px) {
+      .project-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .project-card {
+        min-height: 220px;
+      }
+
+      .featured-copy {
+        padding: 38px 28px;
+      }
+
+      .featured-copy h2 {
+        font-size: 34px;
+      }
+
+      .transfer-content {
+        padding: 24px;
+      }
+
+      .transfer-content h3 {
+        font-size: 27px;
+      }
+
+      .transfer-card img {
+        height: 210px;
+      }
+
+      .transfer-heading h2 {
+        font-size: 32px;
+      }
     }
   </style>
 </head>
 
 <body>
-
   <header class="site-header" id="top">
     <div class="container nav-wrap">
       <button class="menu-toggle" aria-label="Apri menu" aria-expanded="false">☰</button>
@@ -95,7 +357,7 @@
   <main>
     <section class="projects-hero">
       <div class="container hero-content">
-        <img class="page-hero-logo" src="logo.jpg" alt="Polaris Maritime Consulting">
+        <img class="hero-logo" src="logo.jpg" alt="Polaris Maritime Consulting">
         <p class="eyebrow">ESPERIENZA SUL CAMPO</p>
         <h1>Progetti svolti.</h1>
         <p>Affianchiamo aziende e operatori marittimi con un metodo concreto, costruito intorno alle necessità operative e alle persone coinvolte.</p>
@@ -104,14 +366,12 @@
 
     <section class="section">
       <div class="container">
-
         <div class="projects-intro">
           <p class="eyebrow dark">AMBITI DI INTERVENTO</p>
           <h2>Esperienza che diventa operatività.</h2>
           <p>Ogni incarico richiede ascolto, organizzazione e attenzione ai dettagli. Questi sono gli ambiti nei quali Polaris Maritime Consulting mette a disposizione le proprie competenze.</p>
         </div>
 
-        <!-- Progetto già esistente -->
         <article class="featured-project">
           <img src="assets/progetti/loren-prima.png" alt="Crew boat Loren Prima">
           <div class="featured-copy">
@@ -121,7 +381,6 @@
           </div>
         </article>
 
-        <!-- Nuovo articolo: Portovenere I -->
         <article class="featured-project">
           <img src="assets/progetti/portovenere-i.jpg" alt="Motonave Portovenere I" loading="lazy">
           <div class="featured-copy">
@@ -146,7 +405,6 @@
           </div>
         </article>
 
-        <!-- Nuovo articolo: Euro 6 -->
         <article class="featured-project">
           <img src="assets/progetti/euro-6.jpg" alt="Motonave Euro 6" loading="lazy">
           <div class="featured-copy">
@@ -170,7 +428,6 @@
           </div>
         </article>
 
-        <!-- Altri progetti esistenti -->
         <div class="project-grid">
           <article class="project-card">
             <span class="number">01</span>
@@ -216,7 +473,6 @@
           </div>
           <a class="button" href="index.html#contatti">Contattaci</a>
         </div>
-
       </div>
     </section>
   </main>
