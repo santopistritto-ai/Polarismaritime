@@ -138,7 +138,7 @@
     fetch('https://ipapi.co/json/', { cache: 'no-store' })
       .then(response => { if (!response.ok) throw new Error('IP lookup non disponibile'); return response.json(); })
       .then(data => chooseAutomaticLanguage((data && data.country_code) || ''))
-      .catch(() => chooseAutomaticLanguage((navigator.language || 'it').toLowerCase().startsWith('it') ? 'IT' : 'US'));
+      .catch(() => chooseAutomaticLanguage(''));
   }
   // Il selettore manuale resta sempre disponibile anche se il servizio IP o Google Translate non risponde.
 
