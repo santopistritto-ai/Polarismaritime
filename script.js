@@ -20,13 +20,13 @@
 
   const style = document.createElement('style');
   style.textContent = `
-    #polaris-language-switch{position:fixed;z-index:10000;top:14px;right:18px;display:flex;gap:6px;padding:5px;background:rgba(7,26,50,.92);border:1px solid rgba(255,255,255,.25);border-radius:24px;box-shadow:0 3px 14px rgba(0,0,0,.18)}
+    #polaris-language-switch{position:fixed;z-index:10000;top:14px;left:18px;display:flex;gap:6px;padding:5px;background:rgba(7,26,50,.92);border:1px solid rgba(255,255,255,.25);border-radius:24px;box-shadow:0 3px 14px rgba(0,0,0,.18)}
     #polaris-language-switch button{border:0;background:transparent;color:#fff;padding:6px 9px;border-radius:18px;cursor:pointer;font:600 12px Arial,sans-serif;opacity:.78}
     #polaris-language-switch button[aria-pressed="true"]{background:#fff;color:#10253f;opacity:1}
     #google_translate_element{position:absolute!important;width:1px!important;height:1px!important;overflow:hidden!important;clip-path:inset(50%)!important}
     .goog-te-banner-frame,.skiptranslate iframe{display:none!important}
     body{top:0!important}
-    @media(max-width:700px){#polaris-language-switch{top:8px;right:9px}#polaris-language-switch button{padding:5px 7px}}
+    @media(max-width:700px){#polaris-language-switch{top:8px;left:9px}#polaris-language-switch button{padding:5px 7px}}
   `;
   document.head.appendChild(style);
 
