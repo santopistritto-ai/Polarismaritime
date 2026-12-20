@@ -65,11 +65,14 @@
     } else {
       setCookie('googtrans', '/it/en');
     }
+    desiredLanguage = activeLanguage;
     const combo = document.querySelector('.goog-te-combo');
     if (combo) {
       combo.value = activeLanguage === 'en' ? 'en' : '';
       combo.dispatchEvent(new Event('change'));
-    } else if (activeLanguage === 'it') {
+    } else if (activeLanguage === 'en') {
+      loadTranslator();
+    } else {
       // La pagina originale è italiana: ricarica senza la traduzione inglese.
       location.reload();
     }
@@ -134,9 +137,9 @@
   } else {
     fetch('https://ipapi.co/json/', { cache: 'no-store' })
       .then(response => { if (!response.ok) throw new Error('IP lookup non disponibile'); return response.json(); })
-      .then(data => chooseAutomaticLanguage((data && data.country_code) || ''));
+      .then(data => chooseAutomaticLanguage((data && data.country_code) || ''))
       .catch(() => chooseAutomaticLanguage((navigator.language || 'it').toLowerCase().startsWith('it') ? 'IT' : 'US'));
   }
   // Il selettore manuale resta sempre disponibile anche se il servizio IP o Google Translate non risponde.
-  switcher.querySelector('[data-lang="it"]').addEventListener('click', function(){ loadTranslator(); });
+
 })();
